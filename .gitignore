@@ -1,4 +1,5 @@
 node_modules
 dist
+brand-assets
 *.log
 .DS_Store
