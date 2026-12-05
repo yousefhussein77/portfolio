@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Single universal browser icon for both Dark and Light themes -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#071318" stroke="#5EEAD4" stroke-width="2.75" />
+
+  <!-- Uniform 1:1 scale of the exact YH mark, filling the badge cleanly -->
+  <g transform="translate(5.5, 15.1) scale(0.453)">
+    <!-- Y -->
+    <path
+      fill="#F0F9FA"
+      d="M0 0 L15 0 L31.5 29 L48 0 L62 0 L38 41 L38 75 L24 75 L24 41 Z"
+    />
+    {/* H top-left stub (concave curve parallel to S-ribbon) */}
+    <path
+      fill="#5EEAD4"
+      d="M70 0 L74 0 L74 21 Q68 25 62 38 L62 14 Z"
+    />
+    <!-- H flowing S-ribbon -->
+    <path
+      fill="#5EEAD4"
+      d="M62 75 L62 51 C62 37 70 30 83 30 L94 30 C101 30 104 27 104 20 L104 0 L117 0 L117 25 C117 38 109 45 96 45 L85 45 C78 45 74 48 74 55 L74 75 Z"
+    />
+    <!-- H bottom-right stub (concave curve parallel to S-ribbon) -->
+    <path
+      fill="#5EEAD4"
+      d="M104 53 Q112 49 117 37 L117 75 L104 75 Z"
+    />
+  </g>
+</svg>

@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+
+/* ───────── Deep Oceanic Teal Dark Theme × Figma Architecture ───────── */
+:root {
+  --bg: #071318; /* Deep Oceanic Abyss */
+  --bg-elevated: #0a1a21; /* Alternating dark band */
+  --surface: #0d2026; /* Card & split surface */
+  --surface-hover: #112931;
+  --border: #183640; /* Subtle oceanic border */
+  --accent: #5eead4; /* Soft Luminous Teal */
+  --accent-contrast: #052e2b;
+  --secondary: #7fa6ad; /* Muted Sea-Slate */
+  --heading: #f0f9fa; /* Primary headings */
+  --body: #94b0b7; /* Muted body copy */
+  --glow: rgba(94, 234, 212, 0.14);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-secondary: var(--secondary);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+
+  --font-sans: 'Montserrat', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-arabic: 'Cairo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg);
+    color: var(--body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  html[lang='ar'] body {
+    font-family: var(--font-arabic);
+  }
+  /* Never break Arabic letter ligatures with wide Latin tracking */
+  html[lang='ar'] [class*='tracking-']:not([dir='ltr']) {
+    letter-spacing: 0;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ───────── Figma Diagonal Hero Split (auto-mirrors in RTL) ───────── */
+@media (min-width: 1024px) {
+  .hero-diagonal-surface {
+    clip-path: polygon(0 0, 50% 0, 41% 100%, 0 100%);
+  }
+  html[dir='rtl'] .hero-diagonal-surface {
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 59% 100%);
+  }
+}
+
+/* Mobile Hero slanted bottom overlay from Figma node 43:44 */
+.mobile-hero-wedge {
+  clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
+}
+html[dir='rtl'] .mobile-hero-wedge {
+  clip-path: polygon(0 0, 100% 18%, 100% 100%, 0 100%);
+}
+
+/* ───────── Figma Iconic Boxed Section Header ───────── */
+.section-box-title {
+  display: inline-block;
+  border: 5px solid var(--accent);
+  padding: 0.7rem 2.4rem;
+  font-weight: 800;
+  color: var(--heading);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  line-height: 1.2;
+}
+html[lang='ar'] .section-box-title {
+  letter-spacing: 0.02em;
+  padding: 0.65rem 2.2rem;
+}
+@media (max-width: 639px) {
+  .section-box-title {
+    border-width: 3.5px;
+    padding: 0.5rem 1.4rem;
+    letter-spacing: 0.16em;
+  }
+  html[lang='ar'] .section-box-title {
+    letter-spacing: 0;
+  }
+}
+
+/* ───────── Figma Left+Bottom Thick-Bordered Form Inputs ───────── */
+.tg-input {
+  width: 100%;
+  background-color: rgba(13, 32, 38, 0.55);
+  border: 0;
+  border-inline-start: 5px solid var(--border);
+  border-bottom: 5px solid var(--border);
+  padding: 0.85rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--heading);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.tg-input::placeholder {
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+html[lang='ar'] .tg-input::placeholder {
+  letter-spacing: 0;
+}
+.tg-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: rgba(13, 32, 38, 0.95);
+}
+
+/* ───────── Project full-page scroll preview ───────── */
+.project-scroll-img {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  animation: project-page-scroll var(--scroll-duration, 26s) ease-in-out infinite;
+}
+
+.group\/frame:hover .project-scroll-img,
+.group\/frame:focus-within .project-scroll-img {
+  animation-play-state: paused;
+}
+
+@keyframes project-page-scroll {
+  0%,
+  8% {
+    transform: translate3d(0, 0, 0);
+  }
+  46%,
+  54% {
+    transform: translate3d(0, calc(-100% + var(--frame-h, 260px)), 0);
+  }
+  92%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-scroll-img {
+    animation: none;
+  }
+}
